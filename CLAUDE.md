@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Capacitor 6 plugin for SMS retrieval on Android only. It allows retrieving SMS messages without requiring runtime permissions, specifically designed for OTP (One-Time Password) use cases. The plugin uses the Google Play Services SMS Retriever API.
 
-**Package name**: `@aalzehla/capacitor-sms-retriever`
+**Package name**: `@michaelkhabarov/capacitor-sms-retriever`
 
 ## Common Commands
 

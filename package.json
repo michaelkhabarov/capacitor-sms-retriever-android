@@ -1,5 +1,5 @@
 {
-  "name": "@aalzehla/capacitor-sms-retriever",
+  "name": "@michaelkhabarov/capacitor-sms-retriever",
   "version": "0.0.9",
   "description": "Capacitor plugin to retrieve SMS on Android",
   "main": "dist/plugin.cjs.js",
@@ -11,14 +11,14 @@
     "android/build.gradle",
     "dist/"
   ],
-  "author": "Samer Draidi",
+  "author": "Mikhail Khabarov",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aalzehla/capacitor-sms-retriever.git"
+    "url": "git+https://github.com/michaelkhabarov/capacitor-sms-retriever-android.git"
   },
   "bugs": {
-    "url": "https://github.com/aalzehla/capacitor-sms-retriever/issues"
+    "url": "https://github.com/michaelkhabarov/capacitor-sms-retriever-android/issues"
   },
   "keywords": [
     "capacitor",

@@ -5,7 +5,7 @@ Android-only plugin for Capacitor 6 that retrieves SMS messages without requirin
 ## Installation
 
 ```bash
-npm install @aalzehla/capacitor-sms-retriever
+npm install @michaelkhabarov/capacitor-sms-retriever
 ```
 
 ## Platform Support
@@ -17,7 +17,7 @@ npm install @aalzehla/capacitor-sms-retriever
 ## Usage
 
 ```typescript
-import { CapacitorSmsRetriever } from "@aalzehla/capacitor-sms-retriever";
+import { CapacitorSmsRetriever } from "@michaelkhabarov/capacitor-sms-retriever";
 
 // Start listening for SMS
 CapacitorSmsRetriever.startListening()
