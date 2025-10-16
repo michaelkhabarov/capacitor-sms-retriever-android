@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Capacitor 6 plugin for SMS retrieval on Android only. It allows retrieving SMS messages without requiring runtime permissions, specifically designed for OTP (One-Time Password) use cases. The plugin uses the Google Play Services SMS Retriever API.
+This is a Capacitor 7 plugin for SMS retrieval on Android only. It allows retrieving SMS messages without requiring runtime permissions, specifically designed for OTP (One-Time Password) use cases. The plugin uses the Google Play Services SMS Retriever API.
 
 **Package name**: `@michaelkhabarov/capacitor-sms-retriever`
 
@@ -59,10 +59,11 @@ npm run watch               # Watch TypeScript compilation
 
 ### Build Configuration
 - **android/build.gradle**:
-  - Targets Android SDK 34, min SDK 25
+  - Targets Android SDK 35, min SDK 23
   - Java 17 source/target compatibility
-  - Key dependency: `com.google.android.gms:play-services-auth-api-phone:17.5.0`
-  - Note: There are some unused Google Play Services dependencies (Maps, Location, Games) that could be removed
+  - Android Gradle Plugin: 8.7.2
+  - Key dependency: `com.google.android.gms:play-services-auth-api-phone:18.1.0`
+  - AndroidX library versions updated for Capacitor 7
 
 ### Platform Support
 - **Android**: Fully functional using SMS Retriever API (Android only plugin)

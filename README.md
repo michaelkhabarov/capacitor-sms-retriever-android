@@ -1,6 +1,6 @@
 # Capacitor SMS Retriever
 
-Android-only plugin for Capacitor 6 that retrieves SMS messages without requiring runtime permissions. Suitable for OTP (One-Time Password) use cases using the Google Play Services SMS Retriever API.
+Android-only plugin for Capacitor 7 that retrieves SMS messages without requiring runtime permissions. Suitable for OTP (One-Time Password) use cases using the Google Play Services SMS Retriever API.
 
 ## Installation
 
@@ -48,9 +48,10 @@ Stops listening for SMS messages.
 
 ## Requirements
 
-- Capacitor 6.0.0 or higher
-- Android SDK 25 (Android 7.1) or higher
-- Google Play Services (play-services-auth-api-phone)
+- Capacitor 7.0.0 or higher
+- Android SDK 23 (Android 6.0) or higher
+- Android Gradle Plugin 8.7.2
+- Google Play Services (play-services-auth-api-phone 18.1.0)
 
 ## How It Works
 
