@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Capacitor 6 plugin for SMS retrieval on Android (and iOS). It allows retrieving SMS messages without requiring runtime permissions, specifically designed for OTP (One-Time Password) use cases. The plugin uses the Google Play Services SMS Retriever API on Android.
+This is a Capacitor 6 plugin for SMS retrieval on Android only. It allows retrieving SMS messages without requiring runtime permissions, specifically designed for OTP (One-Time Password) use cases. The plugin uses the Google Play Services SMS Retriever API.
 
 **Package name**: `@aalzehla/capacitor-sms-retriever`
 
@@ -16,16 +16,15 @@ npm run build
 ```
 Compiles TypeScript to ESM in `dist/esm/`, then bundles to `dist/plugin.js` using Rollup. Also generates API docs.
 
-### Verify All Platforms
+### Verify
 ```bash
-npm run verify              # iOS + Android + Web
-npm run verify:android      # Android only: cd android && ./gradlew clean build test
-npm run verify:web          # Web only: runs build
+npm run verify              # Android: cd android && ./gradlew clean build test
+npm run verify:android      # Same as above
 ```
 
 ### Linting & Formatting
 ```bash
-npm run lint                # Check ESLint, Prettier, SwiftLint
+npm run lint                # Check ESLint and Prettier
 npm run fmt                 # Auto-fix/format all
 npm run eslint              # TypeScript linting
 npm run prettier            # Java/TS/HTML/CSS formatting
@@ -44,12 +43,10 @@ npm run watch               # Watch TypeScript compilation
 ## Architecture
 
 ### TypeScript Layer (src/)
-- **definitions.ts**: Plugin interface (`CapacitorSmsRetrieverPlugin`) with three methods:
+- **definitions.ts**: Plugin interface (`CapacitorSmsRetrieverPlugin`) with two methods:
   - `startListening()`: Returns `Promise<StartSuccessResponse>` with SMS body
   - `stopListening()`: Returns `Promise<void>`
-  - `present()`: Returns `Promise<{ code: string }>` (iOS only)
 - **index.ts**: Registers the plugin with Capacitor using `registerPlugin()`
-- **web.ts**: Web platform stub (not functional for this plugin)
 
 ### Android Layer (android/src/main/java/com/skmd/capacitor/smsretriever/)
 - **CapacitorSmsRetrieverPlugin.java**: Main plugin class
@@ -68,6 +65,4 @@ npm run watch               # Watch TypeScript compilation
   - Note: There are some unused Google Play Services dependencies (Maps, Location, Games) that could be removed
 
 ### Platform Support
-- **Android**: Fully functional using SMS Retriever API
-- **iOS**: Has `present()` method (implementation in native iOS code not visible in this repo)
-- **Web**: Stub implementation only
+- **Android**: Fully functional using SMS Retriever API (Android only plugin)

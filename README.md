@@ -1,29 +1,59 @@
-# Capacitor Sms Retriever
+# Capacitor SMS Retriever
 
-This is a clone of @skmd87/capacitor-sms-retriever but with ios Support
-supports capacitor 6.
-Under development plugin for retriving SMS without the need of any permission. Suitable for OTP
+Android-only plugin for Capacitor 6 that retrieves SMS messages without requiring runtime permissions. Suitable for OTP (One-Time Password) use cases using the Google Play Services SMS Retriever API.
 
+## Installation
 
-
-`npm install @aalzehla/capacitor-sms-retriever`
-
-## Usage 
+```bash
+npm install @aalzehla/capacitor-sms-retriever
 ```
-import { CapacitorSmsRetriever, } from "@aalzehla/capacitor-sms-retriever";
-.
-.
-.
-//For Android
-CapacitorSmsRetriever.startListening().then((res:any) => {
-		console.log("SMS Content", res.body);
-	}).catch((err:any) => {
-		console.log("Failed", err);
-	});
 
-// For iOS
-CapacitorSmsRetriever.present().then((code:string) => {
-		console.log("OTP", code);
-	}).catch((err:any) => {
-		console.log("Failed", err);
-	});
+## Platform Support
+
+- Android: Fully supported
+- iOS: Not supported
+- Web: Not supported
+
+## Usage
+
+```typescript
+import { CapacitorSmsRetriever } from "@aalzehla/capacitor-sms-retriever";
+
+// Start listening for SMS
+CapacitorSmsRetriever.startListening()
+  .then((res) => {
+    console.log("SMS Content", res.body);
+  })
+  .catch((err) => {
+    console.log("Failed", err);
+  });
+
+// Stop listening
+CapacitorSmsRetriever.stopListening();
+```
+
+## API
+
+### `startListening()`
+
+Starts listening for incoming SMS messages.
+
+**Returns:** `Promise<{ body: string }>`
+
+### `stopListening()`
+
+Stops listening for SMS messages.
+
+**Returns:** `Promise<void>`
+
+## Requirements
+
+- Capacitor 6.0.0 or higher
+- Android SDK 25 (Android 7.1) or higher
+- Google Play Services (play-services-auth-api-phone)
+
+## How It Works
+
+This plugin uses the Google Play Services SMS Retriever API, which allows your app to automatically retrieve verification codes from SMS messages without requiring the READ_SMS permission. The SMS message must be formatted according to Google's requirements (max 140 bytes, contains a hash string identifying your app).
+
+For more information, see the [SMS Retriever API documentation](https://developers.google.com/identity/sms-retriever/overview).
