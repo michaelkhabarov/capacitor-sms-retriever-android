@@ -1,4 +1,4 @@
-package com.skmd.capacitor.smsretriever;
+package com.michaelkhabarov.capacitor.smsretriever;
 
 import static android.content.Context.RECEIVER_EXPORTED;
 
@@ -75,7 +75,7 @@ public class CapacitorSmsRetrieverPlugin extends Plugin {
 
     /**
      * Stops listening for incoming SMS messages.
-     * 
+     *
      * @param call The plugin call object.
      */
     @PluginMethod
@@ -85,5 +85,16 @@ public class CapacitorSmsRetrieverPlugin extends Plugin {
             smsReceiver = null;
         }
         call.resolve();
+    }
+
+    /**
+     * Get SMS signature for Android
+     */
+    @PluginMethod
+    public void getAppSignature(PluginCall call) {
+        AppSignatureHelper signatureHelper = new AppSignatureHelper(getContext());
+        JSObject ret = new JSObject();
+        ret.put("signature", signatureHelper.getAppSignatures().get(0));
+        call.resolve(ret);
     }
 }

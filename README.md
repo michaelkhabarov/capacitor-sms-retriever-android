@@ -16,20 +16,23 @@ npm install @michaelkhabarov/capacitor-sms-retriever
 
 ## Usage
 
-```typescript
+```js
+import { Capacitor } from '@capacitor/core'
 import { CapacitorSmsRetriever } from "@michaelkhabarov/capacitor-sms-retriever";
 
-// Start listening for SMS
-CapacitorSmsRetriever.startListening()
-  .then((res) => {
-    console.log("SMS Content", res.body);
-  })
-  .catch((err) => {
-    console.log("Failed", err);
-  });
+if (Capacitor.getPlatform() === 'android') {
+  // Start listening for SMS
+  CapacitorSmsRetriever.startListening()
+    .then((res) => console.log("SMS Content", res.body))
+    .catch((err) => console.log("Failed", err));
 
-// Stop listening
-CapacitorSmsRetriever.stopListening();
+  // Stop listening
+  CapacitorSmsRetriever.stopListening();
+
+  // Get signature
+  CapacitorSmsRetriever.getAppSignature()
+    .then((res) => { console.log("App signature", res.signature) });
+}
 ```
 
 ## API
@@ -44,7 +47,13 @@ Starts listening for incoming SMS messages.
 
 Stops listening for SMS messages.
 
-**Returns:** `Promise<void>`
+### `getAppSignature()`
+
+This is a helper method to generate your message hash to be included in your SMS message. Without the correct hash, your app won't receive the message callback. This only needs to be generated once per app and stored.
+
+Note: Do not use hash strings dynamically computed on the client in your verification messages.
+
+**Returns:** `Promise<{ signature: string }>`
 
 ## Requirements
 
@@ -58,3 +67,9 @@ Stops listening for SMS messages.
 This plugin uses the Google Play Services SMS Retriever API, which allows your app to automatically retrieve verification codes from SMS messages without requiring the READ_SMS permission. The SMS message must be formatted according to Google's requirements (max 140 bytes, contains a hash string identifying your app).
 
 For more information, see the [SMS Retriever API documentation](https://developers.google.com/identity/sms-retriever/overview).
+
+## Credits
+
+This package is based on:
+- https://github.com/skmd87/capacitor-sms-retriever
+- https://www.npmjs.com/package/capacitor-sms-retriever#appsignature

@@ -5,7 +5,13 @@ export interface StartSuccessResponse {
 export interface ErrorResponse {
   reason: string;
 }
+
+export interface GetAppsignatureResponse {
+  signature: string;
+}
+
 export interface CapacitorSmsRetrieverPlugin {
   startListening(): Promise<StartSuccessResponse>;
   stopListening(): Promise<void>;
+  getAppSignature(): Promise<GetAppsignatureResponse>;
 }

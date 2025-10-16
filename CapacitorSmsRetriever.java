@@ -1,4 +1,4 @@
-package com.skmd.capacitor.smsretriever;
+package com.michaelkhabarov.capacitor.smsretriever;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
